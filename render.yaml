@@ -2,6 +2,7 @@ services:
   - type: web
     name: samhub-backend
     runtime: node
+    plan: free
     rootDir: backend-main
     buildCommand: npm ci
     startCommand: npm start
