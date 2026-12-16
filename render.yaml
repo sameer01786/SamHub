@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: samhub-backend
+    runtime: node
+    rootDir: backend-main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AWS_REGION
+        value: ap-south-1
